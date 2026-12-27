@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#1D4ED8" />
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="url(#capGrad)" />
+  <defs>
+    <linearGradient id="capGrad" x1="44" y1="44" x2="468" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <!-- Open book & academic chevron -->
+  <path
+    d="M128 194c42-22 92-22 128 0v168c-36-20-86-20-128 0V194z"
+    fill="#FFFFFF"
+    fill-opacity="0.96"
+  />
+  <path
+    d="M384 194c-42-22-92-22-128 0v168c36-20 86-20 128 0V194z"
+    fill="#DBEAFE"
+  />
+  <!-- Star / Guinean Excellence Gold Crest -->
+  <path
+    d="M256 104l14 34 36 3-28 24 9 35-31-19-31 19 9-35-28-24 36-3 14-34z"
+    fill="#FBBF24"
+  />
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "CapCollège",
+  "description": "Plateforme complète d'apprentissage et de révision des 9 matières du collège : fiches de cours, exercices corrigés, quiz chronométrés, flashcards, concours, défis en ligne et classement en temps réel.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

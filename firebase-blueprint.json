@@ -1,0 +1,263 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil privé de l'élève contenant l'adresse e-mail et les préférences personnelles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "gradeLevel": { "type": "string", "enum": ["7e", "8e", "9e", "10e"] },
+        "dailyGoalXp": { "type": "integer" },
+        "role": { "type": "string", "enum": ["eleve", "enseignant_parent"] },
+        "school": { "type": "string", "maxLength": 80 },
+        "registered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "gradeLevel", "dailyGoalXp", "createdAt", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Progression pédagogique bornée de l'élève dans les 9 matières et parcours Tech.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalXp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "maxLength": 20 },
+        "masteredLessonIds": { "type": "array" },
+        "completedExerciseIds": { "type": "array" },
+        "masteredCardIds": { "type": "array" },
+        "missedQuestionIds": { "type": "array" },
+        "examTargetDate": { "type": "string", "maxLength": 20 },
+        "quizzesCompleted": { "type": "integer" },
+        "challengesWon": { "type": "integer" },
+        "bestQuizScore": { "type": "number" },
+        "consecutiveQuizPasses": { "type": "integer" },
+        "bestQuizWinStreak": { "type": "integer" },
+        "subjectXp": { "type": "object" },
+        "badges": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "totalXp", "streak", "lastStudyDate",
+        "masteredLessonIds", "completedExerciseIds", "masteredCardIds",
+        "missedQuestionIds", "examTargetDate",
+        "quizzesCompleted", "challengesWon", "bestQuizScore",
+        "subjectXp", "badges", "updatedAt"
+      ]
+    },
+    "ActivityHistoryEntry": {
+      "title": "ActivityHistoryEntry",
+      "description": "Historique compact des quiz, exercices, concours, défis et labos Tech.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["lesson", "exercise", "quiz", "revision", "annales", "oral", "contest", "challenge", "tech", "langues"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subjectId": { "type": "string", "enum": ["maths", "physique", "chimie", "biologie", "ecm", "histoire", "francais", "anglais", "geographie", "mix", "tech", "langues"] },
+        "xpEarned": { "type": "integer" },
+        "scoreOutOf20": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "title", "subjectId", "xpEarned", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Entrée publique du classement en temps réel sans données personnelles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "gradeLevel": { "type": "string", "enum": ["7e", "8e", "9e", "10e"] },
+        "points": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "quizzesCompleted": { "type": "integer" },
+        "exercisesCompleted": { "type": "integer" },
+        "lessonsMastered": { "type": "integer" },
+        "challengesWon": { "type": "integer" },
+        "badgeCount": { "type": "integer" },
+        "subjectPoints": { "type": "object" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "initials", "gradeLevel",
+        "points", "streak", "quizzesCompleted", "exercisesCompleted",
+        "lessonsMastered", "challengesWon", "badgeCount",
+        "subjectPoints", "isPublic", "updatedAt"
+      ]
+    },
+    "OnlineChallenge": {
+      "title": "OnlineChallenge",
+      "description": "Défi / duel en ligne synchronisé en temps réel entre deux élèves.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subjectId": { "type": "string", "enum": ["maths", "physique", "chimie", "biologie", "ecm", "histoire", "francais", "anglais", "geographie", "mix"] },
+        "gradeLevel": { "type": "string", "enum": ["all", "7e", "8e", "9e", "10e"] },
+        "questionIds": { "type": "array" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "creatorScore": { "type": "integer" },
+        "creatorTimeSec": { "type": "integer" },
+        "creatorFinished": { "type": "boolean" },
+        "opponentId": { "type": "string", "maxLength": 128 },
+        "opponentName": { "type": "string", "maxLength": 50 },
+        "opponentScore": { "type": "integer" },
+        "opponentTimeSec": { "type": "integer" },
+        "opponentFinished": { "type": "boolean" },
+        "winnerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["open", "active", "finished"] },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "code", "title", "subjectId", "gradeLevel", "questionIds",
+        "creatorId", "creatorName", "creatorScore", "creatorTimeSec", "creatorFinished",
+        "opponentId", "opponentName", "opponentScore", "opponentTimeSec", "opponentFinished",
+        "winnerId", "status", "isPublic", "createdAt", "updatedAt"
+      ]
+    },
+    "ContestEntry": {
+      "title": "ContestEntry",
+      "description": "Résultat officiel d'un élève à un concours ou BEPC blanc.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contestId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "gradeLevel": { "type": "string", "enum": ["7e", "8e", "9e", "10e"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "scoreOutOf20": { "type": "number" },
+        "timeSec": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contestId", "displayName", "gradeLevel", "score", "totalQuestions", "scoreOutOf20", "timeSec", "isPublic", "createdAt", "updatedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Groupe de classe ou d'amis accessible par code d'invitation.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "gradeLevel": { "type": "string", "enum": ["all", "7e", "8e", "9e", "10e"] },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "gradeLevel", "creatorId", "creatorName", "isPublic", "createdAt"]
+    },
+    "StudyGroupMember": {
+      "title": "StudyGroupMember",
+      "description": "Membre d'un groupe de classe avec son score affiché.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "gradeLevel": { "type": "string", "enum": ["7e", "8e", "9e", "10e"] },
+        "points": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "groupId", "displayName", "gradeLevel", "points", "isPublic", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Tournoi multijoueur ouvert à plusieurs participants.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subjectId": { "type": "string", "enum": ["maths", "physique", "chimie", "biologie", "ecm", "histoire", "francais", "anglais", "geographie", "mix"] },
+        "gradeLevel": { "type": "string", "enum": ["all", "7e", "8e", "9e", "10e"] },
+        "questionIds": { "type": "array" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "status": { "type": "string", "enum": ["open", "finished"] },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subjectId", "gradeLevel", "questionIds", "creatorId", "creatorName", "status", "isPublic", "createdAt"]
+    },
+    "TournamentParticipant": {
+      "title": "TournamentParticipant",
+      "description": "Score d'un participant dans un tournoi multijoueur.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "gradeLevel": { "type": "string", "enum": ["7e", "8e", "9e", "10e"] },
+        "score": { "type": "integer" },
+        "timeSec": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tournamentId", "displayName", "gradeLevel", "score", "timeSec", "isPublic", "updatedAt"]
+    },
+    "CustomContest": {
+      "title": "CustomContest",
+      "description": "Concours personnalisé organisé par un élève ou un enseignant.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subjectId": { "type": "string", "enum": ["maths", "physique", "chimie", "biologie", "ecm", "histoire", "francais", "anglais", "geographie", "mix"] },
+        "gradeLevel": { "type": "string", "enum": ["all", "7e", "8e", "9e", "10e"] },
+        "questionCount": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "xpReward": { "type": "integer" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "isBepcFull": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "subtitle", "subjectId", "gradeLevel", "questionCount", "durationSec", "xpReward", "creatorId", "creatorName", "isPublic", "createdAt"]
+    },
+    "GroupAssignment": {
+      "title": "GroupAssignment",
+      "description": "Devoir ou évaluation assigné par le créateur d'un groupe de classe.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "examType": { "type": "string", "enum": ["quiz", "bepc", "entree7e"] },
+        "subjectId": { "type": "string", "enum": ["maths", "physique", "chimie", "biologie", "ecm", "histoire", "francais", "anglais", "geographie", "mix"] },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "questionCount": { "type": "integer" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "title", "examType", "subjectId", "dueDate", "questionCount", "creatorId", "creatorName", "isPublic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Profil privé de l'utilisateur." },
+    "/users/{userId}/progress/state": { "schema": { "$ref": "#/entities/UserProgress" }, "description": "Progression pédagogique bornée." },
+    "/users/{userId}/history/{entryId}": { "schema": { "$ref": "#/entities/ActivityHistoryEntry" }, "description": "Historique des activités." },
+    "/leaderboard/{userId}": { "schema": { "$ref": "#/entities/LeaderboardEntry" }, "description": "Classement public temps réel." },
+    "/challenges/{challengeId}": { "schema": { "$ref": "#/entities/OnlineChallenge" }, "description": "Duels en ligne 1v1." },
+    "/contests/{contestId}/entries/{userId}": { "schema": { "$ref": "#/entities/ContestEntry" }, "description": "Résultats aux concours." },
+    "/customContests/{contestId}": { "schema": { "$ref": "#/entities/CustomContest" }, "description": "Concours organisés par les utilisateurs." },
+    "/studyGroups/{groupId}": { "schema": { "$ref": "#/entities/StudyGroup" }, "description": "Groupes de classe par code." },
+    "/studyGroups/{groupId}/members/{userId}": { "schema": { "$ref": "#/entities/StudyGroupMember" }, "description": "Membres d'un groupe de classe." },
+    "/studyGroups/{groupId}/assignments/{assignmentId}": { "schema": { "$ref": "#/entities/GroupAssignment" }, "description": "Devoirs et évaluations assignés au groupe." },
+    "/tournaments/{tournamentId}": { "schema": { "$ref": "#/entities/Tournament" }, "description": "Tournois multijoueurs." },
+    "/tournaments/{tournamentId}/participants/{userId}": { "schema": { "$ref": "#/entities/TournamentParticipant" }, "description": "Scores des participants au tournoi." }
+  }
+}
